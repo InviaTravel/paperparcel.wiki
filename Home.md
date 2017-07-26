@@ -10,3 +10,11 @@
 * no constructor present or annotated with `@Tolerate`
 * `transient` fields must be initialized in declaration (will **not** go to constructor and parcel)
 * `final` fields must **not** be initialized in declaration (will go to constructor and parcel)
+### AccessLevel.NONE usage
+Should be avoided because in that case accessor methods are not generated and PaperParcel will fail.
+Possible workarounds:
+- make field `transient` (will not be used in generated parcel)
+- remove annotation
+- use access level different from `NONE`
+Additional workaround if used with `@Setter`
+- remove annotation, make field `final`, initialize it (or pass to a constructor)
