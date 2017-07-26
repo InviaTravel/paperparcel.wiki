@@ -4,6 +4,7 @@
 ### Enabling Lombok handling in PaperParcel
     @ProcessorConfig(options = @PaperParcel.Options(isLombokEnabled = true))`
     package ...(Application class, interface)
+If enabled PaperParcel processor will search for `@Data` and `@Value` annotations in the same classes that are annotated with `@PaperParcel`. If succeed it will wait for Lombok processor to generate accessor methods and constructors.
 ### @RequiredArgsConstructor, @AllArgsConstructor
 * `transient` field modifier has no effect on number of constructor parameters
 ### @Value
